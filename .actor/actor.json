@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "eu-omnibus-withdrawal-checkout-auditor",
+  "title": "EU 2023/2673 Withdrawal Button & Omnibus Price Signal Auditor",
+  "description": "Scans public EU e-commerce storefronts for Directive (EU) 2023/2673 Art. 11a electronic withdrawal indicators, Omnibus Directive 2019/2161 30-day prior-price signals, and corporate identity disclosures (zero PII).",
+  "version": "1.0",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "meta": {
+    "templateId": "js-crawlee-empty",
+    "generatedBy": "SuperOS-Apify-Factory"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
