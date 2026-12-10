@@ -1,0 +1,14 @@
+{
+  "name": "eu-omnibus-withdrawal-checkout-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pay-Per-Event EU 2023/2673 Withdrawal Button & Omnibus Price Signal Auditor Actor.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node tests/run_10_cases.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}
