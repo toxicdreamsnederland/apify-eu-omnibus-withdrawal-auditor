@@ -1,0 +1,64 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "required": [
+      "domain",
+      "url",
+      "httpStatus",
+      "billed",
+      "complianceIndicatorScore",
+      "hasElectronicWithdrawalSignal",
+      "hasWithdrawalPolicyLink",
+      "discountIndicatorsFound",
+      "hasOmnibusPriorPriceSignal",
+      "hasCompanyRegSignal",
+      "hasVatIdSignal",
+      "gaps",
+      "coverageNote",
+      "auditedAt"
+    ],
+    "properties": {
+      "domain": { "type": "string", "title": "Store Domain" },
+      "url": { "type": "string", "title": "Audited URL" },
+      "httpStatus": { "type": "integer", "title": "HTTP Status" },
+      "billed": { "type": "boolean", "title": "PPE Event Billed" },
+      "complianceIndicatorScore": { "type": "integer", "title": "Technical Signal Score (0-100)" },
+      "hasElectronicWithdrawalSignal": { "type": "boolean", "title": "EU 2023/2673 Withdrawal Function Signal" },
+      "hasWithdrawalPolicyLink": { "type": "boolean", "title": "Withdrawal / Returns Policy Link" },
+      "discountIndicatorsFound": { "type": "boolean", "title": "Price Reduction Markup Detected" },
+      "hasOmnibusPriorPriceSignal": { "type": ["boolean", "null"], "title": "Omnibus 30-Day Prior Price Signal (null if no discount)" },
+      "hasCompanyRegSignal": { "type": "boolean", "title": "Corporate Trade Register Signal" },
+      "hasVatIdSignal": { "type": "boolean", "title": "EU VAT ID Format Signal" },
+      "gaps": { "type": "array", "title": "Missing Technical Compliance Signals", "items": { "type": "string" } },
+      "coverageNote": { "type": "string", "title": "Scope & Accuracy Disclosure" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "auditedAt": { "type": "string", "title": "UTC Timestamp" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "EU 2023/2673 & Omnibus Checkout Signals",
+      "transformation": {
+        "fields": ["domain", "url", "httpStatus", "billed", "complianceIndicatorScore", "hasElectronicWithdrawalSignal", "hasWithdrawalPolicyLink", "discountIndicatorsFound", "hasOmnibusPriorPriceSignal", "hasCompanyRegSignal", "hasVatIdSignal", "gaps"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "url": { "label": "URL", "format": "link" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "billed": { "label": "Billed?", "format": "boolean" },
+          "complianceIndicatorScore": { "label": "Score", "format": "number" },
+          "hasElectronicWithdrawalSignal": { "label": "Withdrawal", "format": "boolean" },
+          "hasWithdrawalPolicyLink": { "label": "Policy Link", "format": "boolean" },
+          "discountIndicatorsFound": { "label": "Discount", "format": "boolean" },
+          "hasOmnibusPriorPriceSignal": { "label": "30d Price", "format": "boolean" },
+          "hasCompanyRegSignal": { "label": "Trade Reg", "format": "boolean" },
+          "hasVatIdSignal": { "label": "VAT ID", "format": "boolean" },
+          "gaps": { "label": "Gaps", "format": "array" }
+        }
+      }
+    }
+  }
+}
