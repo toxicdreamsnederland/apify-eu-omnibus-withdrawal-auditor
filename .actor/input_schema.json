@@ -1,0 +1,30 @@
+{
+  "title": "EU 2023/2673 Withdrawal & Omnibus Storefront Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storefrontUrls": {
+      "title": "Public Storefront URLs",
+      "type": "array",
+      "description": "Public e-commerce homepage or product URLs to audit (max 100 deduplicated URLs per run, max 2048 chars each). Zero PII collected.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 2048,
+        "pattern": "^(https?://)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{2,5})?(/.*)?$"
+      },
+      "prefill": ["https://www.dynonode.com/"]
+    },
+    "maxStores": {
+      "title": "Maximum Storefronts Cap",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Hard ceiling on audited storefronts per run (bounded cap: 1..100)."
+    }
+  },
+  "required": ["storefrontUrls"]
+}
