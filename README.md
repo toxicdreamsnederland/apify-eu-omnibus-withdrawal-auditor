@@ -1,2 +1,16 @@
-# apify-eu-omnibus-withdrawal-auditor
-Apify PPE Actor: Audits EU Omnibus 30-day prior-price signals &amp; Directive (EU) 2023/2673 electronic withdrawal compliance.
+# EU 2023/2673 Withdrawal Button & Omnibus Price Signal Auditor
+
+Deterministic technical HTML signal auditor for European B2C e-commerce storefronts covering **Directive (EU) 2023/2673 Art. 11a** (electronic withdrawal function signals), **Omnibus Directive (EU) 2019/2161 Art. 6a** (30-day lowest prior price indicator next to strikethrough discounts), and public **Art. 5 e-Commerce Directive** corporate registration / EU VAT ID markers. Collects zero PII.
+
+> **Scope & Accuracy Disclosure:** Automated technical HTML indicator scan on the supplied public URL only (`Directive (EU) 2023/2673` applies to B2C distance contracts; authenticated account/order cancellation panels behind login are not traversed; output represents technical heuristic screening indicators only and is not formal legal advice). When no discount markup is present, `hasOmnibusPriorPriceSignal` is `null` (not applicable).
+
+## Pay-Per-Event (PPE) Pricing & Bounded Caps
+- **Event `store-compliance-audited`:** **$0.035 USD per completed `HTTP 2xx` storefront scan** (`$0.028` net after 20% Apify fee). SSRF/private targets, DNS failures, timeouts, >2048-char URLs, HTTP 4xx/5xx responses, and detected HTTP 200 Cloudflare/JS bot-challenge interstitials are billed **$0.00 / 0 events** (`billed: false`) and count toward the circuit breaker (ensure synthetic Apify events `apify-default-dataset-item` and `apify-actor-start` remain disabled in Console).
+- **Charge-Before-Deliver & Budget Guard:** Evaluates `hasBudgetFor(1)` before scanning and delivers billed dataset output only after `Actor.charge()` succeeds, breaking immediately on `eventChargeLimitReached`.
+- **Hard Execution Ceiling:** Bounded to **1 to 100 deduplicated storefront URLs per run** (`maxStores` capped at `100`, default `25`, case-sensitive path/query deduplication), combined DNS+HTTP per-store deadline `8s`, run-level cap `180s` (~22 slow 8s storefronts max per run; unvisited/over-cap inputs reported via `skippedDueToCapOrBreaker` in `RUN_METRICS`), `1.5 MB` stream cap, bounded linear HTML regexes (zero ReDoS), and a hard `MAX_UNCHARGED_FAILURES = 4` circuit breaker per run specifically to lock worst-case batch compute exposure and preserve `>= 91.67%` batch margin.
+- **Unit Margin Disclosure (`98.41%` item / `91.67%` worst-case paid batch at `$0.40/CU-hr`):** At Apify Starter `$0.40/CU-hr` and `512 MB` max memory, an `8s` item costs `$0.000444` against `$0.028` net payout (**`98.41%`**); a `42s` worst-case paid batch (`1` paid item + `4` `8s` uncharged timeouts + cold start = `$0.002333` compute) retains **`91.67%` net margin (`>= 75%`)**. All-failing runs (`0` paid items + `4` timeouts) cap compute exposure below `$0.0025`.
+
+## IP-Pinned Socket & IPv6-Embedded SSRF Protection
+Uses `redirect: "manual"` (max 4 hops, blocking `https -> http` downgrades, destroying 3xx sockets immediately) and IP pinning across validated DNS records (`80/443/8080/8443` only, userinfo blocked), `Accept-Encoding: identity`, and full IPv4/IPv6 embedded SSRF filtering (`::ffff:0:0/96`, NAT64 `64:ff9b:1::/48`, Teredo `2001::/32`, `6to4`, `3fff::/20`, `5f00::/16`).
+
+Published by **Toxic Dreams (d/b/a DynoNode)** · Deurne, NL · KvK `74716344` · EU VAT `NL002407479B40` · Support: `info@dynonode.com`.
